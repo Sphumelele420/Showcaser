@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYPERION EDITZ — Portfolio</title>
+<link rel="icon" type="image/png" href="logo.jpeg">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #1e1e1e;
+    --text: #e8e4dc;
+    --muted: #555;
+    --accent: #f0e040;
+    --accent2: #ff3c3c;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.35;
+    z-index: 1000;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, transparent 100%);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(240,224,64,0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 60%, rgba(255,60,60,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 14vw, 160px);
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+
+  .hero h1 .line2 {
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    max-width: 420px;
+    line-height: 2;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .hero-socials {
+    margin-top: 32px;
+    display: flex;
+    gap: 24px;
+    animation: fadeUp 0.8s 0.55s ease both;
+  }
+  .hero-socials a {
+    color: var(--muted);
+    font-size: 18px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .hero-socials a:hover { color: var(--accent); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    right: 48px;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+    animation: fadeUp 0.8s 0.6s ease both;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-scroll::before {
+    content: '';
+    width: 1px;
+    height: 48px;
+    background: var(--border);
+    display: block;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    padding: 96px 48px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 7vw, 80px);
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+  .section-title span { color: var(--accent); }
+
+  .section-count {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding-bottom: 8px;
+  }
+
+  /* ── VIDEO GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--surface);
+    transition: background 0.3s;
+  }
+
+  .card:nth-child(3n) { border-right: none; }
+
+  /* Video wrap — 16:9 for horizontal videos */
+  .video-wrap {
+    position: relative;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .video-wrap video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Dark gradient at bottom of video */
+  .video-wrap::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  /* Index number */
+  .card-index {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 10;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: rgba(232,228,220,0.4);
+  }
+
+  /* Tags */
+  .card-tags {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  .tag {
+    font-size: 8px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border: 1px solid rgba(240,224,64,0.3);
+    color: var(--accent);
+    background: rgba(0,0,0,0.5);
+  }
+
+  /* Info panel */
+  .card-info {
+    padding: 20px 20px 0;
+    background: var(--surface);
+  }
+
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .card-meta {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* Expanding description */
+  .card-desc-wrap {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s ease;
+    padding-bottom: 0;
+  }
+
+  .card:hover .card-desc-wrap {
+    max-height: 300px;
+    padding-bottom: 20px;
+  }
+
+  .card-desc {
+    font-size: 11px;
+    line-height: 2;
+    color: rgba(232,228,220,0.6);
+    font-style: italic;
+    letter-spacing: 0.05em;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 96px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 96px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-left {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .about-left h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 0.9;
+  }
+  .about-left h2 span { color: var(--accent); }
+
+  .about-left p {
+    font-size: 12px;
+    line-height: 2.2;
+    color: rgba(232,228,220,0.6);
+    letter-spacing: 0.05em;
+  }
+
+  .about-photo {
+    width: 100%;
+    max-width: 280px;
+    border: 1px solid var(--border);
+    display: block;
+  }
+
+  .about-socials {
+    display: flex;
+    gap: 20px;
+    margin-top: 8px;
+  }
+  .about-socials a {
+    color: var(--muted);
+    font-size: 20px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .about-socials a:hover { color: var(--accent); }
+
+  .about-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  .stat {
+    border-left: 2px solid var(--accent);
+    padding-left: 20px;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: 0.05em;
+  }
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── SKILLS ── */
+  .skills-section {
+    padding: 96px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skills-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 7vw, 80px);
+    letter-spacing: 0.05em;
+    margin-bottom: 48px;
+  }
+  .skills-section h2 span { color: var(--accent); }
+
+  .skills-icons {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+  }
+  .skills-icons i {
+    font-size: 2.5rem;
+    color: var(--muted);
+    transition: color 0.2s, transform 0.2s;
+  }
+  .skills-icons i:hover {
+    color: var(--accent);
+    transform: scale(1.2);
+  }
+
+  /* ── MESSAGE ── */
+  .message-section {
+    padding: 96px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .message-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 7vw, 80px);
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+  .message-section h2 span { color: var(--accent); }
+
+  .message-section p {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+  }
+  footer .logo span { color: var(--accent); }
+
+  footer p {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 24px;
+  }
+  .footer-social a {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-social a:hover { color: var(--accent); }
+
+  /* Back to top */
+  #back-to-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 0;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.2s ease;
+    z-index: 600;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #back-to-top.show { opacity: 1; }
+  #back-to-top:hover { transform: scale(1.1); }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .hero { padding: 0 24px 64px; }
+    .hero-scroll { display: none; }
+    .section-header { padding: 64px 24px 32px; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .card:nth-child(3n) { border-right: 1px solid var(--border); }
+    .card:nth-child(2n) { border-right: none; }
+    .about { grid-template-columns: 1fr; gap: 48px; padding: 64px 24px; }
+    .skills-section, .message-section { padding: 64px 24px; }
+    footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 24px; }
+  }
+
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .card { border-right: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">HYPERION<span>.</span>EDITZ</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Message</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">✦ Sphumelele Khuzwayo — Edit Portfolio</p>
+  <h1>
+    FRAME<br>
+    <span class="line2">BY FRAME.</span>
+  </h1>
+  <p class="hero-sub">
+    Anime edits, cinematic cuts, and everything in between.<br>
+    Every edit starts with a feeling.
+  </p>
+  <div class="hero-socials">
+    <a href="https://www.instagram.com/couldntfind_sphumelele/" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@hyperioneditz" target="_blank"><i class="fab fa-tiktok"></i></a>
+    <a href="https://letterboxd.com/Sphume/" target="_blank"><i class="fab fa-letterboxd"></i></a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- WORK SECTION -->
+<section id="work">
+  <div class="section-header reveal">
+    <h2 class="section-title">THE <span>WORK</span></h2>
+    <span class="section-count" id="edit-count"></span>
+  </div>
+  <div class="grid" id="video-grid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left reveal">
+    <h2>THE<br><span>EDITOR</span></h2>
+    <img src="IMG-20241225-WA0007.jpg" alt="Sphumelele" class="about-photo">
+    <p>
+      Hiya! 🙂 Welcome to my portfolio.<br><br>
+      I am a 21 year old part-time editor.
+      Take a look around at the work I've done over the last 3 years.<br><br>
+      If you have any thoughts you could DM me on the socials or something. 
+    </p>
+    <div class="about-socials">
+      <a href="https://www.instagram.com/couldntfind_sphume/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@hyperioneditz" target="_blank"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+  <div class="about-right reveal">
+    <div class="stat">
+      <div class="stat-num">2+</div>
+      <div class="stat-label">Years Editing</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="stat-edits">0</div>
+      <div class="stat-label">Edits Made</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Room to Improve</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section reveal" id="skills">
+  <h2>THE <span>SKILLS</span></h2>
+  <div class="skills-icons">
+    <i class="fab fa-tiktok"></i>
+    <i class="fab fa-github-alt"></i>
+    <i class="fas fa-film"></i>
+    <i class="fas fa-clapperboard"></i>
+    <i class="fab fa-adobe"></i>
+  </div>
+</section>
+
+<!-- MESSAGE -->
+<section class="message-section reveal" id="contact">
+  <h2>LEAVE A <span>MESSAGE</span></h2>
+  <p>Coming soon :p</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">HYPERION<span>.</span>EDITZ</div>
+  <p>© 2026 Sphumelele Khuzwayo. All Rights Reserved.</p>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/couldntfind_sphumelele/" target="_blank">Instagram</a>
+    <a href="https://www.tiktok.com/@hyperioneditz" target="_blank">TikTok</a>
+  </div>
+</footer>
+
+<button id="back-to-top">↑</button>
+
+<script>
+const VIDEOS = [
+  {
+    title: "ZORO VS KING",
+    series: "One Piece",
+    date: "2024/01/04",
+    tags: ["Favourite", "Sync"],
+    src: "Finished edits/Zoro vs King Best.mov",
+    desc: "One of my favourite edits I made, even though I understand it's a basic edit. Still really like the final outcome. Took quiet a while and the outcome was really satisfying. The episodes audio is what makes this one even better.",
+  },
+  {
+    title: "ZORO VS KING (NO BG AUDIO)",
+    series: "One Piece",
+    date: "2024/01/25",
+    tags: ["Alternate"],
+    src: "Finished edits/Zoro vs King(No background audio).mp4",
+    desc: "Same as the \"Best\" one, just with the background audio removed. Tell me which one is better :)",
+  },
+  {
+    title: "DEMONIO FLEUR (OLD)",
+    series: "One Piece",
+    date: "2023/12/27",
+    tags: ["Early Work", "Story"],
+    src: "Finished edits/Demonio Fleur with watermark.mp4",
+    desc: "One of my first \"best\" edits at the time. It was more or less a mini story in my head at least. Even though the execution was poor, it's still a really good edit if you ignore the rough edges. If you listen closely you can even hear the clip audio — shows I was a complete beginner just messing around.",
+  },
+  {
+    title: "DEMONIO FLEUR (NEW)",
+    series: "One Piece",
+    date: "2024/02/01",
+    tags: ["Remake"],
+    src: "Finished edits/Demonio Fleur.mp4",
+    desc: "Done later in my editing journey, trying to fix the older one. The differences are evident if you're a stickler for perfection. The issue with this one is it has TOO MUCH STUFF on it — effects, transitions etc.",
+  },
+  {
+    title: "SANJI EDIT",
+    series: "One Piece",
+    date: "2024/01/02",
+    tags: ["Rough", "Beginner"],
+    src: "Finished edits/Sanji Edit.mov",
+    desc: "Oh God, don't get me started on this one. What a mess of an edit, GOLLY. It's just so BAD. I planned to make another one but got lazy. DO plan to make a new Sanji edit this year. (promise)",
+  },
+  {
+    title: "LAW X EUSTASS VS BIG MOM",
+    series: "One Piece",
+    date: "2024/01/14",
+    tags: ["Collab", "Fight"],
+    src: "Finished edits/Law X Eustass vs Big Mom.mov",
+    desc: "This one wasn't bad honestly, but it's not great either. It can always be better though :)",
+  },
+  {
+    title: "GOJO SATORU EDIT",
+    series: "Jujutsu Kaisen",
+    date: "2024/03/20",
+    tags: ["Burnout", "Cinematic"],
+    src: "Finished edits/Gojo Satoru Edit.mp4",
+    desc: "After this one I stopped editing for a while — got burnt out. This is not a good edit if I'm being honest, gonna redo it (maybe) :p",
+  },
+  {
+    title: "THE LUFFY EDIT",
+    series: "One Piece",
+    date: "2024/11/24",
+    tags: ["First Edits", "Classic"],
+    src: "Finished edits/The Luffy edit.mp4",
+    desc: "This was my second or third edit EVER!! Made in pirated Premiere Pro lol. I used Erai-raw anime clips which are pre-cut for you, but I'm proud how good this one turned out.",
+  },
+  {
+    title: "TOJI VS GETO",
+    series: "Jujutsu Kaisen",
+    date: "2024/02/19",
+    tags: ["Fight", "Sync"],
+    src: "Finished edits/Toji vs Geto.mp4",
+    desc: "Not a bad edit at all, but it could be better. Every time I watch it I see things I want to fix. Might redo this one, or improve it.",
+  },
+  {
+    title: "MEKAMARU EDIT",
+    series: "Jujutsu Kaisen",
+    date: "2024/03/22",
+    tags: ["Emotional"],
+    src: "Finished edits/Mekamaru edit.mp4",
+    desc: "This one isn't great tbh, it saddens me no cap. Don't know what I was thinking during this process, but I don't hate it. There's always room for improvement.",
+  },
+  {
+    title: "GEAR 5",
+    series: "One Piece",
+    date: "2024/01/22",
+    tags: ["Hype"],
+    src: "Finished edits/Gear 5 .mp4",
+    desc: "Loved this one no cap, was very proud of it until I rewatched it for the third time, then the problems began. Would have been great if it wasn't done in an amateurish way. That's why I made another one later :)",
+  },
+  {
+    title: "GEAR 5 NEW",
+    series: "One Piece",
+    date: "2024/10/06",
+    tags: ["Remake", "Proud"],
+    src: "Finished edits/Gear 5 NEW.webm",
+    desc: "YEAH — this one I can say with full confidence I am proud to have made. I was definitely satisfied with this one. WOW JUST WOW. I outdid myself on this one.",
+  },
+  {
+    title: "IMU EPISODE OP",
+    series: "One Piece",
+    date: "2024/09/08",
+    tags: ["Comeback", "Hype"],
+    src: "Finished edits/IMU Episode OP.webm",
+    desc: "Made this after what felt like months \"on a break\" and I was very satisfied with it. I just came back from a break and made a banger!? What?? Crazy. I outdid myself here. Very Happy.",
+  },
+  {
+    title: "MONKEY MAN V1",
+    series: "Monkey Man",
+    date: "2024/07/02",
+    tags: ["Movie Edit"],
+    src: "Finished edits/Monkey Man V1.mp4",
+    desc: "Made this right after watching Monkey Man — great movie btw, give it a watch. I was really happy with the intro, all brainstormed on the spot. When I rewatched it though, it wasn't very good. Not satisfied at all.",
+  },
+  {
+    title: "MONKEY MAN BEST",
+    series: "Monkey Man",
+    date: "2024/07/16",
+    tags: ["Movie Edit", "Remake"],
+    src: "Finished edits/Monkey Man(Best).mp4",
+    desc: "Remade the previous one and it was really good — better than the first one no cap.",
+  },
+  {
+    title: "MONKEY MAN BEST V2",
+    series: "Monkey Man",
+    date: "2024/07/21",
+    tags: ["Movie Edit"],
+    src: "Finished edits/Monkey Man Best V2.mp4",
+    desc: "TBH I don't know why there's a THIRD version of the same edit. I don't really see any difference between this one and Version 1 (Best not V1). Don't know why I remade it AGAIN (insert Fresh and Fit meme).",
+  },
+  {
+    title: "OTHAS.MAT",
+    series: "Personal",
+    date: "2024/10/01",
+    tags: ["Personal", "Fan Edit"],
+    src: "Finished edits/Othas.mov",
+    desc: "Made this on a whim — wanted to do something for this absolute baddie I'm following who's not even gonna acknowledge my existence :). But at least she HEARTED my story when I posted it. (smug face rn btw). Was a really annoying process getting the clips.",
+  },
+  {
+    title: "BLEACH",
+    series: "Bleach TYBW",
+    date: "2024/09/02",
+    tags: ["Proud", "Cinematic"],
+    src: "Finished edits/Bleach.mp4",
+    desc: "YEAAHH BLEACH — was uber proud of this one. Very tedious process getting the outcome I envisioned, but it was worth it. Love this one. Can't wait to do more for the other TYBW episodes. (someday)",
+  },
+  {
+    title: "PACIFIC RIM",
+    series: "Pacific Rim",
+    date: "2024/11/21",
+    tags: ["Movie Edit", "Hype"],
+    src: "Finished edits/Pacific Rim.webm",
+    desc: "Did this because I enjoyed the movie (rewatched). Had fun, but tedious because I had to choose which clips to delete or use. Not a fun process but satisfactory outcome. (Thumbs up)",
+  },
+  {
+    title: "HTTYD V1",
+    series: "How to Train Your Dragon",
+    date: "2024/12/23",
+    tags: ["Movie Edit", "Comeback"],
+    src: "Finished edits/HTTYD(V1).webm",
+    desc: "Had the movie on my USB for a while, decided why not make an edit after all this time. Very satisfied with the outcome after like a month or 2 of not editing.",
+  },
+  {
+    title: "HTTYD V2",
+    series: "How to Train Your Dragon",
+    date: "2024/12/23",
+    tags: ["Movie Edit", "Alternate"],
+    src: "Finished edits/HTTYD(V2).webm",
+    desc: "Made a second version because I wasn't sure which one was better to post tbh. Which one do you think is better??",
+  },
+  {
+    title: "SHANTALE EDIT",
+    series: "Personal",
+    date: "2024/12/15",
+    tags: ["Personal"],
+    src: "Finished edits/Shantale.webm",
+    desc: "NGL not very proud of this one. I know I can do better than this.",
+  },
+  {
+    title: "STAR WARS: THE CLONE WARS",
+    series: "Star Wars TCW",
+    date: "2025/01/20",
+    tags: ["Fun", "Cinematic"],
+    src: "Finished edits/Clone-wars.webm",
+    desc: "Really enjoyed making this one, had a lot of fun. Would love to consistently keep this type of quality of editing up.",
+  },
+  {
+    title: "THE KING EDIT",
+    series: "Personal",
+    date: "2025/02/25",
+    tags: ["Recent"],
+    src: "Finished edits/The-King.webm",
+    desc: "Not really sure about this one tbh 🤷, I think it's good but I also think it's lacking.",
+  },
+  {
+    title: "ONE PIECE: MARINEFORD",
+    series: "One Piece",
+    date: "2025/03/25",
+    tags: ["Recent", "Emotional"],
+    src: "Finished edits/Marineford.webm",
+    desc: "Found this song after watching District 13 — great movie fr 👍. When I listened to it a second time I thought a lot of the Marineford Arc so that's why I made this edit. Feels like it's still lacking but it's a really good edit if I do say so myself. 😤",
+  },
+    {
+    title: "ONE PIECE:2 Nika's",
+    series: "One Piece",
+    date: "2025/12/06",
+    tags: ["Last Edit of the Year", "Emotional"],
+    src: "Finished edits/2 Nikas edit.mp4",
+    desc: "I just wanted to use a Yeat song around this time lol, but it was also nearing the end of the Egghead arc on One Piece, so I definitely had to show some love to this episode. I feel like it can be better duh, why would'nt I say that now, but I do enjoy the way it was done.",
+  },
+   {
+    title: "ONE PIECE: Gorosei Edit",
+    series: "One Piece",
+    date: "2025/11/24",
+    tags: ["Peak", "Hype"],
+    src: "Finished edits/Gorosei Edit.mp4",
+    desc: "I was really hyped to make this one when I saw the animation while I was watching it. It was so well done I had to try my best with it. And at the time this Ian song was popping off, so I had to use it and this is how I used it. Not the very flashy stuff other editors do, but like an AMV-esque  edit, and I obviously do see some points of improvements, but not as much as the others. I would definitely put this one in my top 5 edits for sure.",
+  },
+   {
+    title: "ONE PIECE: Garp Edit",
+    series: "One Piece",
+    date: "2025/07/05",
+    tags: ["Calm-ish", "Hype"],
+    src: "Finished edits/Garp Edit.mp4",
+    desc: " Was super hyped to see what Garp's Galazy Impact was gonna look like from the managa and it didn't disappoint, the anime outdid itself once again🤯. So I made this edit to kind of showcase Garp's power, like just cuz he's old doesn't mean anything. During the process, finding the right song to use was rough cuz, there was a bunch of songs that were contending, but I managed to find a local South African group, Internet Girl ,who made this song while scrolling on reels in the morning lol and it sounded right so here we are.",
+  },
+   {
+    title: "ONE PIECE: Garp vs Kuzan Edit",
+    series: "One Piece",
+    date: "2025/07/26",
+    tags: ["Hype", "Peak"],
+    src: "Finished edits/Garp vsKuzan.mp4",
+    desc: " If you noticed in the previous Garp edit, I had put like a foot of Aokiji at the very end to kind of symbolise a \"There's more to the story kind of vibe\"(How I achieved that😅), but yea this is a continuation of the Garp Edit, just like the anime episode before that leads to this fight. I feel like I used this to kind of express Kuzan's feelings a bit or at least I try to do that. But all in all I also like this one quite a bit. ",
+  },
+
+  {
+    title: "Twilight of the gods Edit",
+    series: "Twilight of the gods",
+    date: "2025/04/28",
+    tags: ["Mythology", "Norse", "Tuff"],
+    src: "Finished edits/Twilight-of-the-gods.webm",
+    desc: "When I first made this one in Davinci , it was really hard to do (laptop just wasn't made to run Resolve😞)but it had the really cool feature to exttract cut up clip into a folder, that really streamlined the process of this edit. The show itself was a good watch, with its own interpretation of the Norse's Ragnarok and enjoyed the accurate representation of Thor as well. I just took the most appealing parts of the show and just put them all together and I like how it turned out, so I'm content with this one as well.",
+  },
+
+   {
+    title: "Star Wars: Rogue One Edit",
+    series: "Star Wars",
+    date: "2025/05/25",
+    tags: ["Calm", "Peak"],
+    src: "Finished edits/Rogue-One-Edit.webm",
+    desc: " Had just finished watching the movie around this time, so I had make an edit, it's Star Wars for christ sakes, the movie itself was really good and this edit kinda summarises the contents of the movie. But man Vader was so tuff for that hallway scene MY GOD, so good😤. *Fun fact: They used the old unused 1977 footage of Red Leader and Gold Leader from A New Hope* How cool is that🤓",
+  },
+    {
+    title: " Ghost Rider Edit",
+    series: "Ghost Rider",
+    date: "2025/08/20",
+    tags: ["Peak", "Hmm"],
+    src: "Finished edits/Ghost Rider.mp4",
+    desc: " I definitely had fun making this one, the movie itself was just not good at all, so I had to make an edit that kind of matches the vibe of the movie, and I think I achieved that. Not a bad edit at all, it's kind of chaotic using the pictures and all that but I dont hate it . There's faults here and there but overall I really like it👍",
+  },
+
+   {title: "Kingdom of the Planet of the Apes Edit",
+    series: "Kingdom of the Planet of the Apes",
+    date: "2026/01/24",
+    tags: ["Antag", "Different"],
+    src: "Finished edits/Kingdom.Of.The.Planet.Of.The.Apes.mp4",
+    desc: " First edit of the new year🥳. Had liked the movie so I'm not surprised I made an edit. At fisrt was gonna go for a protagonist type, then I remembered, that's what I've been doing for the previous year, so I did the opposite. As a first attempt at it, it cam be better(it always can), but I feel I got the message acrosss of the type of ape Proximus was. All in all I dont hate it, but I can do better. ",
+   },
+    {title: "Moon Knight Edit",
+    series: "Moon Knight",
+    date: "2026/02/26",
+    tags: ["Marvel", "Peak"],
+    src: "Finished edits/Moon Knight Edit.mp4",
+    desc: " Second edit of the new year🥳. Love Moon Knight, might be one of my favourite Marvel heroes and I wanted to make an edit cuz the show was great to watch(First introduction to the character btw💭, shouldn't have trusted Marvel Studios with accurate characterisation, but anyway...), but I think this edit could have a bit better. I had a some hardware issues with this one, but I think it got resolved, but I'm not making excuses(maybe I am a little, but the point still stands😅) The edit itself is good but I know that I can do way better and I plan to try to.🙂 ",
+   },
+
+];
+
+function buildGrid() {
+  const grid = document.getElementById('video-grid');
+  const count = document.getElementById('edit-count');
+  const statEdits = document.getElementById('stat-edits');
+
+  count.textContent = VIDEOS.length + ' Edits';
+  statEdits.textContent = VIDEOS.length;
+
+  VIDEOS.forEach((v, i) => {
+    const card = document.createElement('div');
+    card.className = 'card reveal';
+
+    card.innerHTML = `
+      <div class="video-wrap">
+        <video controls src="${v.src}" preload="metadata"></video>
+        <span class="card-index">${String(i+1).padStart(2,'0')}</span>
+        <div class="card-tags">${v.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="card-info">
+        <div class="card-title">${v.title}</div>
+        <div class="card-meta">${v.series} — ${v.date}</div>
+        <div class="card-desc-wrap">
+          <div class="card-desc">${v.desc}</div>
+        </div>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+}
+
+// Scroll reveal
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+
+// Back to top
+const btn = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => {
+  btn.classList.toggle('show', window.scrollY > 400);
+});
+btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+buildGrid();
+setTimeout(initReveal, 50);
+</script>
+</body>
+</html>
